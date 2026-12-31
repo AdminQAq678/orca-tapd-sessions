@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "tapd-sessions",
+  "name": "TAPD 需求会话",
+  "version": "0.1.10",
+  "description": "接入 TAPD 需求管理，将需求与 Orca 工作区及 Agent 会话双向关联，通过卡片视图集中查看、跳转、恢复、拖拽排序与流转单状态。",
+  "author": {
+    "name": "AdminQAq678",
+    "url": "https://github.com/AdminQAq678"
+  },
+  "repository": "https://github.com/AdminQAq678/orca-tapd-sessions",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "tapd-panel",
+        "title": "TAPD 需求",
+        "icon": {
+          "path": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7.5 8.5h9 M12 8.5v7.5",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "commands": [
+      {
+        "id": "tapd-sessions.refresh",
+        "title": "TAPD 需求会话：刷新关联状态"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "tapd-status",
+        "icon": "layers",
+        "text": "TAPD",
+        "alignment": "left",
+        "tone": "neutral",
+        "command": "tapd-sessions.refresh",
+        "tooltip": "TAPD 需求与关联会话（点击刷新）"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "agent.status.changed" }
+    ],
+    "hooks": [
+      { "event": "workspace.create.before" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "secrets:own" },
+    { "kind": "storage:own" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "workspace:create" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "history:read" }
+  ]
+}
